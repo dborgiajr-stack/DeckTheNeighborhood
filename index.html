@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a29">
+<title>Deck the Neighborhood</title><meta name="description" content="A tiny winter decorating game. Light up three snowy houses, one decoration at a time.">
+<style>
+:root{color-scheme:dark;--night:#101a29;--card:#19293a;--line:#3b5264;--cream:#fff5df;--muted:#b9c9d2;--gold:#ffd389}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#344c62,var(--night) 62%);color:var(--cream);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:clamp(16px,4vw,42px)}header{text-align:center;margin:0 0 20px}.eyebrow{font-size:.72rem;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 5px}h1{font:700 clamp(2.15rem,7vw,4.1rem)/1 Georgia,serif;margin:0;text-wrap:balance}header p:last-child{color:var(--muted);margin:.7rem 0 0;font-size:clamp(.86rem,2.9vw,1rem)}.frame{border:1px solid #52687c;border-radius:18px;overflow:hidden;background:#20354e;box-shadow:0 18px 54px #0004}svg{display:block;width:100%;height:auto}.house{cursor:pointer;outline:none}.house .ring{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6;opacity:0}.house.selected .ring,.house:focus-visible .ring{opacity:.85}.house .number{fill:#172638;stroke:#576c7c}.house.selected .number{fill:var(--gold);stroke:var(--gold)}.house .number-text{fill:var(--cream)}.house.selected .number-text{fill:#1b2633}.decor{display:none}.decor.on{display:block}.toolbar{margin-top:14px;border:1px solid var(--line);background:#1a293be8;border-radius:16px;padding:clamp(12px,3vw,21px)}.topline{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.topline h2{margin:0;font:700 clamp(1.25rem,5vw,1.65rem)/1.2 Georgia,serif}.count{color:var(--gold);font-size:.85rem;white-space:nowrap}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.tools button{min-height:50px;border:1px solid #50667b;background:#23384b;color:var(--cream);border-radius:10px;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;padding:6px}.tools button:hover{background:#30495c}.tools button[aria-pressed=true]{background:#3c392e;border-color:var(--gold);color:#ffe0a8}.tools span{display:block;font-size:1.05rem;line-height:1.15}.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.79rem}.foot p{margin:0}.plain{min-height:44px;border:0;background:transparent;color:var(--muted);padding:0 3px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit;white-space:nowrap}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.message{min-height:1.5em;text-align:center;color:var(--gold);margin:10px 0 0;font-size:.92rem}.flake{animation:fall var(--dur) linear infinite;animation-delay:var(--delay)}@keyframes fall{from{transform:translate(0,-105px)}to{transform:translate(22px,355px)}}@media(prefers-reduced-motion:reduce){.flake{animation:none}}@media(max-width:390px){.tools{gap:5px}.tools button{font-size:.75rem}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">A little winter game</p><h1>Deck the Neighborhood</h1><p>Pick a house. Put up something festive. Make the whole street glow.</p></header>
+<div class="frame">
+<svg id="street" viewBox="0 0 840 354" aria-label="A snowy street with three houses">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243d5d"/><stop offset="1" stop-color="#527a91"/></linearGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#d9ecf1"/><stop offset="1" stop-color="#9bbecb"/></linearGradient>
+<radialGradient id="windowGlow"><stop stop-color="#ffc565" stop-opacity=".55"/><stop offset="1" stop-color="#ffc565" stop-opacity="0"/></radialGradient>
+<g id="pine"><path d="M0 0 16 29 9 28 23 52 13 50 28 76H-28l15-26-10 2L-9 28l-7 1Z"/><path d="M-10 30 0 13 9 31-9 29M-18 54 0 43 17 54-2 50M-24 73-5 66 10 68 22 74Z" fill="#bed6e0" opacity=".65"/></g>
+</defs>
+<rect width="840" height="354" fill="url(#sky)"/>
+<circle cx="678" cy="71" r="53" fill="#f9daae" opacity=".075"/><circle cx="678" cy="71" r="35" fill="#f9daae" opacity=".16"/><circle cx="678" cy="71" r="24" fill="#ffe2b4"/><circle cx="686" cy="66" r="5" fill="#f2cca1" opacity=".66"/>
+<path d="M0 208 103 115 176 171 257 108 370 204 497 111 621 201 748 118 840 190V273H0Z" fill="#476580"/>
+<path d="M0 206 103 115 143 146 109 140 93 153 75 147ZM208 147l49-39 52 44-42-17-13 8-12-10ZM454 149l43-38 49 36-33-10-17 10-12-9ZM705 152l43-34 46 36-31-14-15 8-17-8Z" fill="#b3cadb" opacity=".77"/>
+<g fill="#355967"><use href="#pine" transform="translate(36 154) scale(.95)"/><use href="#pine" transform="translate(81 175) scale(.78)"/><use href="#pine" transform="translate(275 173) scale(.84)"/><use href="#pine" transform="translate(309 152) scale(1.1)"/><use href="#pine" transform="translate(528 162) scale(1.03)"/><use href="#pine" transform="translate(565 172) scale(.8)"/><use href="#pine" transform="translate(801 149) scale(1.13)"/></g>
+<path d="M0 242Q154 218 286 244T564 244T840 233V354H0Z" fill="url(#snow)"/>
+<path d="M0 307q220 20 410 2t430 6v39H0Z" fill="#87aab9" opacity=".44"/><path d="M0 325q238 12 402 0t438 7" fill="none" stroke="#eef8f9" opacity=".62" stroke-width="3"/>
+<g id="sparkles" aria-hidden="true"></g><g id="houses"></g><g id="flakes" pointer-events="none" aria-hidden="true"></g>
+</svg></div>
+<section class="toolbar" aria-labelledby="houseName">
+<div class="topline"><h2 id="houseName">Cranberry Cottage</h2><span class="count" id="count"></span></div>
+<div class="tools" id="tools">
+<button type="button" data-decor="lights" aria-pressed="false"><span aria-hidden="true">✦</span>Lights</button>
+<button type="button" data-decor="wreath" aria-pressed="false"><span aria-hidden="true">❋</span>Wreath</button>
+<button type="button" data-decor="tree" aria-pressed="false"><span aria-hidden="true">♠</span>Tree</button>
+<button type="button" data-decor="snowpal" aria-pressed="false"><span aria-hidden="true">☃</span>Snowpal</button>
+</div>
+<div class="foot"><p>Tap any house to switch. Your street saves on this device.</p><button type="button" class="plain" id="reset">Start over</button></div>
+</section>
+<p id="message" class="message" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+const homes=[['Cranberry Cottage','#a25756','#673740',145],['Pine House','#4b8176','#2b5755',420],['Bluebell Lodge','#5d77a4','#344763',695]];
+const keys=['lights','wreath','tree','snowpal'], storage='deck-neighborhood-v1';
+const $=id=>document.getElementById(id), blank=()=>homes.map(()=>({}));
+let plans=blank(), selected=0;
+try{const s=JSON.parse(localStorage.getItem(storage));if(s&&Array.isArray(s.plans)){plans=blank().map((m,i)=>Object.fromEntries(keys.map(k=>[k,s.plans[i]?.[k]===true])));if(Number.isInteger(s.selected)&&homes[s.selected])selected=s.selected}}catch{}
+const save=()=>{try{localStorage.setItem(storage,JSON.stringify({selected,plans}))}catch{}};
+const trim=(...parts)=>parts.join('');
+function house([name,paint,shade,x],i){
+ const bulbs=['#ffc87e','#ff8379','#9cedcf','#ffe89c'];
+ const lights=Array.from({length:11},(_,j)=>{const px=-84+j*16.8, py= -13-(1-Math.abs(px)/85)*54;return '<circle cx="'+px+'" cy="'+py+'" r="8" fill="'+bulbs[j%4]+'" opacity=".18"/><circle cx="'+px+'" cy="'+py+'" r="3.7" fill="'+bulbs[j%4]+'"/>'}).join('');
+ const window=dx=>'<rect x="'+dx+'" y="7" width="33" height="34" rx="3" fill="#223445" stroke="#efdcce" stroke-width="3"/><path d="M'+(dx+16.5)+' 8v32m-15-16h30" stroke="#a0adb8" stroke-width="2"/>';
+ return trim('<g class="house" data-house="',i,'" role="button" tabindex="0" aria-pressed="false" aria-label="',name,'" transform="translate(',x,' 211)">',
+ '<rect x="-127" y="-103" width="254" height="216" rx="20" fill="transparent"/><rect class="ring" x="-122" y="-101" width="244" height="184" rx="24"/>',
+ '<path d="M-34 66Q-19 72-24 104H29Q17 82 30 66Z" fill="#ebf6f7" opacity=".76"/><ellipse cy="63" rx="92" ry="12" fill="#456f83" opacity=".37"/>',
+ '<rect x="41" y="-71" width="17" height="40" rx="3" fill="',shade,'"/><path d="M38-70h23" stroke="#edf5f5" stroke-width="7" stroke-linecap="round"/>',
+ '<rect x="-73" y="-13" width="146" height="74" rx="4" fill="',paint,'"/><path d="M-73 46H73M-73 56H73M-73 2H73" stroke="',shade,'" opacity=".47"/>',
+ '<path d="M-88-11 0-73 88-11Z" fill="',shade,'"/><path d="M-88-11 0-73 88-11" fill="none" stroke="#e4f1f4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<circle cy="-38" r="10" fill="#354456" stroke="#eadbd2" stroke-width="3"/><path d="M-5-38h10m-5-5v10" stroke="#a0adb8" stroke-width="1.5"/>',window(-60),window(27),
+ '<path d="M-14 60V27a14 14 0 0 1 28 0v33Z" fill="',shade,'" stroke="#edd3bb" stroke-width="2"/><circle cx="7" cy="44" r="1.8" fill="#f8cd7b"/><path d="M-17 62h34" stroke="#eaf4f6" stroke-width="4" stroke-linecap="round"/>',
+ '<g class="decor" data-kind="lights">',lights,'<circle cx="-43" cy="23" r="46" fill="url(#windowGlow)"/><circle cx="43" cy="23" r="46" fill="url(#windowGlow)"/><path d="M-57 10h27v28h-27ZM30 10h27v28H30Z" fill="#ffda8d"/><path d="M-43 10v28m-14-14h27m73-14v28m-13-14h27" stroke="#be8154" stroke-width="2"/></g>',
+ '<g class="decor" data-kind="wreath"><circle cy="-36" r="11" fill="#274d3f" stroke="#45856b" stroke-width="5" stroke-dasharray="3 2"/><path d="M0-44-6-51v8l6-3 6 3v-8Z" fill="#fa887c"/><circle cy="-27" r="2" fill="#ffad82"/></g>',
+ '<g class="decor" data-kind="tree" transform="translate(-94 18)"><path d="M-3 46h6v12h-6z" fill="#6a4b44"/><use href="#pine" fill="#346c57" transform="scale(.67)"/><path d="m0-9 2 5 5 1-4 4 1 5-4-2-4 2 1-5-4-4 5-1Z" fill="#ffd887"/><g fill="#ffc889"><circle cy="18" cx="-4" r="2.4"/><circle cy="32" cx="6" r="2.4"/><circle cy="42" cx="-10" r="2.4"/></g><circle cy="35" cx="-5" r="2.5" fill="#ff8c83"/></g>',
+ '<g class="decor" data-kind="snowpal" transform="translate(95 49)"><ellipse cy="23" rx="19" ry="5" fill="#789caa" opacity=".55"/><circle cy="11" r="14" fill="#f5faf9"/><circle cy="-8" r="10" fill="#f5faf9"/><path d="m-12-15 24 0m-16 0 1-10h8l3 9" stroke="#263c56" stroke-width="5"/><path d="m-9 0 18 2m-7 0 5 10" stroke="#d46b68" stroke-width="4"/><path d="m2-6 11 1-10 2" fill="#dc8c55"/><circle cx="-3" cy="-9" r="1" fill="#253648"/><circle cx="3" cy="-9" r="1" fill="#253648"/></g>',
+ '<circle class="number" cy="95" r="13"/><text x="0" y="99.5" text-anchor="middle" class="number-text" font-family="system-ui" font-size="12" font-weight="bold">',i+1,'</text></g>');
+}
+$('houses').innerHTML=homes.map(house).join('');
+$('sparkles').innerHTML=Array.from({length:29},(_,i)=>'<circle cx="'+((37+i*179)%834)+'" cy="'+(13+(i*43)%119)+'" r="'+(i%5===0?1.75:.9)+'" fill="#fff3dc" opacity="'+(.36+i%4*.14)+'"/>').join('');
+$('flakes').innerHTML=Array.from({length:28},(_,i)=>'<circle cx="'+((i*153+7)%837)+'" cy="'+((i*59)%354)+'" r="'+(i%4===0?2:1.2)+'" fill="#f8ffff" opacity="'+(.2+i%5*.12)+'" class="flake" style="--dur:'+ (9+i%9) +'s;--delay:-'+(i*.73)+'s"/>').join('');
+const tiles=Array.from(document.querySelectorAll('.house')), buttons=Array.from(document.querySelectorAll('[data-decor]'));
+function paint(){
+ let done=0;
+ tiles.forEach((tile,i)=>{const current=i===selected;tile.classList.toggle('selected',current);tile.setAttribute('aria-pressed',String(current));
+   const complete=keys.every(key=>plans[i][key]);if(complete)done++;
+   tile.querySelector('.number-text').textContent=complete?'✓':String(i+1);
+   tile.querySelectorAll('[data-kind]').forEach(g=>g.classList.toggle('on',!!plans[i][g.dataset.kind]));
+ });
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(!!plans[selected][b.dataset.decor])));
+ $('houseName').textContent=homes[selected][0];
+ $('count').textContent=done+' / 3 houses decked';
+ $('message').textContent=done===3?'The whole street is glowing. Happy holidays!':'';
+}
+function choose(i){selected=i;paint();save()}
+tiles.forEach((tile,i)=>{
+ tile.addEventListener('click',()=>choose(i));tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}});
+});
+buttons.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.decor;plans[selected][k]=!plans[selected][k];paint();save()}));
+$('reset').addEventListener('click',()=>{if(plans.some(p=>keys.some(k=>p[k]))&&!window.confirm('Clear the decorations from all three houses?'))return;plans=blank();choose(0)});
+paint();
+</script>
+</body></html>
